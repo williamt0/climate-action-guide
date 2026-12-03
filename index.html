@@ -70,7 +70,7 @@ body {
 h1, h2, p, ol, ul, dl, dd { margin: 0; padding: 0; }
 ol, ul { list-style: none; }
 a { color: inherit; text-underline-offset: 3px; }
-button, textarea { font: inherit; color: inherit; }
+button { font: inherit; color: inherit; }
 button { -webkit-tap-highlight-color: transparent; }
 :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 [hidden] { display: none !important; }
@@ -239,7 +239,6 @@ sub { font-size: .72em; line-height: 0; position: relative; bottom: -.22em; vert
 .pill-btn:active { transform: scale(.95); }
 .pill-btn[aria-pressed="true"], .pill-btn.dark { background: var(--ink); border-color: var(--ink); color: var(--bg); }
 .msg { font-size: 13.5px; color: var(--ink-2); }
-.srcs { font-size: 13px; line-height: 1.5; color: var(--ink-2); }
 
 /* ---------- lists ---------- */
 .card-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 18px 20px 8px; }
@@ -282,7 +281,7 @@ sub { font-size: .72em; line-height: 0; position: relative; bottom: -.22em; vert
 .more .fold-in > div { padding: 0 20px 18px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
 .how { display: grid; gap: 9px; font-size: 15px; line-height: 1.45; }
 .how b { font-weight: 800; }
-.how a, .srcs a, .src-list a { color: var(--ink-2); }
+.src-list a { color: var(--ink-2); }
 .legend { display: grid; gap: 8px; padding-top: 12px; border-top: 1px solid var(--line); }
 .legend div { display: grid; grid-template-columns: 112px minmax(0, 1fr); column-gap: 8px; align-items: center; font-size: 14px; }
 .legend dt { display: inline-flex; align-items: center; gap: 7px; font-weight: 700; }
@@ -291,22 +290,8 @@ sub { font-size: .72em; line-height: 0; position: relative; bottom: -.22em; vert
 .src-list li { counter-increment: s; display: grid; grid-template-columns: 26px minmax(0, 1fr); }
 .src-list li::before { content: counter(s); font-family: var(--serif); font-size: 17px; line-height: 1.15; color: var(--ink-2); }
 .src-list a { overflow-wrap: anywhere; }
-.small { font-size: 14.5px; line-height: 1.45; color: var(--ink-2); }
-textarea {
-  width: 100%;
-  min-height: 58px;
-  padding: 10px 12px;
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  background: var(--bg);
-  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
-  font-size: 12.5px;
-  line-height: 1.4;
-  resize: vertical;
-  word-break: break-all;
-}
+.small { font-size: 14px; line-height: 1.45; color: var(--ink-2); }
 .share-end { display: inline-flex; align-items: center; gap: 10px; font-weight: 500; }
-.foot { font-size: 13px; line-height: 1.5; color: var(--ink-2); text-align: center; padding: 8px 12px 0; text-wrap: balance; }
 
 @media (max-width: 370px) {
   .fig { font-size: 78px; }
@@ -349,7 +334,7 @@ textarea {
     <ol class="segs" id="segs" aria-hidden="true"></ol>
   </section>
 
-  <p class="notice" id="storage-note" hidden>This browser isn't saving your ticks. Copy your code under Backup and reset before you close the page.</p>
+  <p class="notice" id="storage-note" hidden>This browser isn't saving your ticks, so they will be gone when you close the page.</p>
 
   <section class="card today" id="today" aria-label="Your next action"></section>
 
@@ -371,10 +356,10 @@ textarea {
       <button type="button" class="more-btn" id="how-btn" data-action="fold" data-group="more" aria-expanded="false" aria-controls="fold-how">How it works<svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 6l4.5 4.5L12.5 6"></path></svg></button>
       <div class="fold" id="fold-how"><div class="fold-in"><div>
         <ul class="how">
-          <li><b>Aim at what matters.</b> Food, driving and flying outweigh the small stuff. <a href="https://doi.org/10.1088/1748-9326/aa7541" rel="noopener">Wynes &amp; Nicholas</a></li>
-          <li><b>One action a day,</b> each tied to an if-then plan. <a href="https://doi.org/10.1016/S0065-2601(06)38002-1" rel="noopener">Gollwitzer &amp; Sheeran</a></li>
-          <li><b>Tick it off.</b> Tracking progress helps you follow through. <a href="https://doi.org/10.1037/bul0000025" rel="noopener">Harkin et al.</a></li>
-          <li><b>Two weeks is a start.</b> Habits take about two months. <a href="https://doi.org/10.1002/ejsp.674" rel="noopener">Lally et al.</a></li>
+          <li><b>Aim at what matters.</b> Food, driving and flying outweigh the small stuff.</li>
+          <li><b>One action a day,</b> each tied to an if-then plan.</li>
+          <li><b>Tick it off.</b> Tracking progress helps you follow through.</li>
+          <li><b>Two weeks is a start.</b> Habits take about two months.</li>
         </ul>
         <dl class="legend" id="legend"></dl>
       </div></div></div>
@@ -383,31 +368,7 @@ textarea {
       <button type="button" class="more-btn" id="sources-btn" data-action="fold" data-group="more" aria-expanded="false" aria-controls="fold-sources">Sources<svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 6l4.5 4.5L12.5 6"></path></svg></button>
       <div class="fold" id="fold-sources"><div class="fold-in"><div>
         <ol class="src-list" id="sources-list"></ol>
-      </div></div></div>
-    </div>
-    <div>
-      <button type="button" class="more-btn" id="backup-btn" data-action="fold" data-group="more" aria-expanded="false" aria-controls="fold-backup">Backup and reset<svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 6l4.5 4.5L12.5 6"></path></svg></button>
-      <div class="fold" id="fold-backup"><div class="fold-in"><div>
-        <p class="small">Ticks are saved in this browser only. Use your code to move them to another device.</p>
-        <label class="vh" for="code">My progress code</label>
-        <textarea id="code" readonly rows="2" spellcheck="false"></textarea>
-        <div class="chip-row">
-          <button type="button" class="pill-btn" id="copy-code" data-action="copy-code">Copy code</button>
-          <span class="msg copy-msg" role="status"></span>
-        </div>
-        <label class="vh" for="restore-in">Paste a progress code</label>
-        <textarea id="restore-in" rows="2" spellcheck="false" autocomplete="off" placeholder="Paste a code to restore"></textarea>
-        <div class="chip-row">
-          <button type="button" class="pill-btn" id="restore-btn" data-action="restore">Restore</button>
-          <span class="msg" id="restore-msg" role="status"></span>
-        </div>
-        <div class="chip-row">
-          <button type="button" class="pill-btn" id="reset-btn" data-action="reset-ask">Reset progress</button>
-          <span class="chip-row" id="reset-confirm" hidden>
-            <button type="button" class="pill-btn dark" id="reset-yes" data-action="reset-yes">Erase everything</button>
-            <button type="button" class="pill-btn" id="reset-no" data-action="reset-no">Cancel</button>
-          </span>
-        </div>
+        <p class="small">Facts checked 2 Dec 2026.</p>
       </div></div></div>
     </div>
     <a class="more-btn" id="pdf-link" href="14-day-climate-action-tracker.pdf" hidden>Print the tracker (PDF)<svg class="chev" viewBox="0 0 16 16" aria-hidden="true" style="transform:rotate(-90deg)"><path d="M3.5 6l4.5 4.5L12.5 6"></path></svg></a>
@@ -416,7 +377,6 @@ textarea {
     </div>
   </section>
 
-  <footer class="foot">A UBC student project. Not affiliated with UBC or the AMS. Facts checked 2 Dec 2026.</footer>
 </div>
 </div>
 
@@ -463,6 +423,7 @@ textarea {
     multi: { label: "Multiplier", bars: 0, about: "Spreads it or makes it last" }
   };
 
+  // Each day's `src` names the sources behind it. The page lists them all together under Sources.
   var DAYS = [
     {
       id: 1, title: "Sort it right", cat: "Waste", impact: "starter", habit: "Sort it right",
@@ -644,17 +605,6 @@ textarea {
     catch (e) { storageOk = false; }
   }
 
-  function encode(st) {
-    return "CA14." + btoa(JSON.stringify(st)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
-  }
-  function decode(code) {
-    var m = /CA14\.([A-Za-z0-9_-]+)/.exec(String(code || ""));
-    if (!m) return null;
-    var b = m[1].replace(/-/g, "+").replace(/_/g, "/");
-    while (b.length % 4) b += "=";
-    try { return sanitize(JSON.parse(atob(b))); } catch (e) { return null; }
-  }
-
   // ---------- pure logic ----------
   function summarize(st, t) {
     var active = {}, doneCount = 0, firstOpen = null, doneToday = false;
@@ -797,12 +747,6 @@ textarea {
       }
       box.appendChild(row);
     }
-    var src = h("p", { class: "srcs" }, day.src.length > 1 ? "Sources: " : "Source: ");
-    day.src.forEach(function (key, i) {
-      if (i) src.appendChild(document.createTextNode(" · "));
-      src.appendChild(h("a", { href: SRC[key][1], rel: "noopener", text: SRC[key][0].split(",")[0] }));
-    });
-    box.appendChild(src);
     return box;
   }
 
@@ -984,7 +928,6 @@ textarea {
     refreshButtons();
 
     document.getElementById("storage-note").hidden = storageOk;
-    document.getElementById("code").value = encode(state);
     return sum;
   }
 
@@ -1075,17 +1018,6 @@ textarea {
     }
     if (action === "share") { shareGuide(btn); return; }
     if (action === "copy-template") { copyText(BY_ID[id].template, btn); return; }
-    if (action === "copy-code") { copyText(document.getElementById("code").value, btn); return; }
-    if (action === "reset-ask") {
-      document.getElementById("reset-confirm").hidden = false;
-      document.getElementById("reset-yes").focus();
-      return;
-    }
-    if (action === "reset-no") {
-      document.getElementById("reset-confirm").hidden = true;
-      document.getElementById("reset-btn").focus();
-      return;
-    }
 
     clearKeepMsgs();
 
@@ -1110,18 +1042,6 @@ textarea {
       var at = dates.indexOf(t);
       if (at >= 0) { dates.splice(at, 1); msg = "Tick removed."; }
       else { dates.push(t); if (!state.start) state.start = t; msg = BY_ID[id].habit + " ticked for today."; }
-    } else if (action === "restore") {
-      var restored = decode(document.getElementById("restore-in").value);
-      var rm = document.getElementById("restore-msg");
-      if (!restored) { rm.textContent = "That code didn't work. Paste the whole code, starting with CA14."; return; }
-      state = restored;
-      document.getElementById("restore-in").value = "";
-      rm.textContent = "Progress restored.";
-      msg = "Progress restored.";
-    } else if (action === "reset-yes") {
-      state = blank();
-      document.getElementById("reset-confirm").hidden = true;
-      msg = "Progress erased.";
     } else {
       return;
     }
@@ -1131,7 +1051,6 @@ textarea {
     var sum = sync(action === "done" && inToday && !!state.done[id]);
     announce(msg + " " + sum.doneCount + " of 14 actions done.");
 
-    if (action === "reset-yes") { document.getElementById("reset-btn").focus(); return; }
     if (inHabits) {
       var again = document.querySelector('#habits-list [data-action="tick"][data-day="' + id + '"]');
       if (again) again.focus({ preventScroll: true });
@@ -1157,7 +1076,7 @@ textarea {
   }
 
   // Test hook: lets the logic be checked without a browser clock. Not used by the page itself.
-  window.__climate14 = { summarize: summarize, nextMode: nextMode, sanitize: sanitize, encode: encode, decode: decode, blank: blank, addDays: addDays, diffDays: diffDays, data: { DAYS: DAYS, SRC: SRC, IMPACT: IMPACT } };
+  window.__climate14 = { summarize: summarize, nextMode: nextMode, sanitize: sanitize, blank: blank, addDays: addDays, diffDays: diffDays, data: { DAYS: DAYS, SRC: SRC, IMPACT: IMPACT } };
 
   start();
 })();
